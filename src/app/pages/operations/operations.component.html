@@ -1,4 +1,4 @@
-<div class="animated-fade-in" style="padding: 24px;">
+<div class="animated-fade-in page-container">
   <!-- Locked Banner for No Active/Upcoming Package -->
   <div *ngIf="isEntryLocked" class="glass-panel" style="padding: 14px 20px; margin-bottom: 20px; border-left: 4px solid #ef4444; background: rgba(239,68,68,0.08); display: flex; align-items: center; justify-content: space-between; border-radius: 10px;">
     <div style="display: flex; align-items: center; gap: 10px;">
@@ -12,8 +12,11 @@
   </div>
 
   <!-- Header -->
-  <div style="margin-bottom: 24px;">
-    <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px;">{{ t('operationsTitle') }}</h1>
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ t('operationsTitle') }}</h1>
+      <p class="page-subtitle">⚙️ Announcements, Finance, Medical & More</p>
+    </div>
   </div>
 
   <div *ngIf="loading" style="display: flex; justify-content: center; align-items: center; height: 250px; flex-direction: column; gap: 12px;">
@@ -25,28 +28,44 @@
     <!-- Mobile App Segmented Control Tab Bar -->
     <div class="app-tab-bar">
       <button (click)="setTab('announcements')" [class.active]="activeTab === 'announcements'" class="app-tab-btn">
-        📢 {{ t('Announcements') }}
+        <span>📢</span>
+        <span class="tab-label-long">{{ t('Announcements') }}</span>
+        <span class="tab-label-short">ঘोषणा</span>
       </button>
       <button (click)="setTab('volunteers')" [class.active]="activeTab === 'volunteers'" class="app-tab-btn">
-        🙋 {{ t('Volunteers') }}
+        <span>🙋</span>
+        <span class="tab-label-long">{{ t('Volunteers') }}</span>
+        <span class="tab-label-short">सेवक</span>
       </button>
       <button (click)="setTab('incomes')" [class.active]="activeTab === 'incomes'" class="app-tab-btn">
-        💰 {{ t('FinanceLedger') }}
+        <span>💰</span>
+        <span class="tab-label-long">{{ t('FinanceLedger') }}</span>
+        <span class="tab-label-short">वित्त</span>
       </button>
       <button (click)="setTab('scanner')" [class.active]="activeTab === 'scanner'" class="app-tab-btn">
-        📷 {{ t('CheckinScanner') }}
+        <span>📷</span>
+        <span class="tab-label-long">{{ t('CheckinScanner') }}</span>
+        <span class="tab-label-short">Scan</span>
       </button>
       <button *ngIf="auth.hasPermission('Food', 'view')" (click)="setTab('prasadam')" [class.active]="activeTab === 'prasadam'" class="app-tab-btn">
-        🍽️ {{ t('PrasadamTracker') }}
+        <span>🍽️</span>
+        <span class="tab-label-long">{{ t('PrasadamTracker') }}</span>
+        <span class="tab-label-short">অন্ন</span>
       </button>
       <button *ngIf="auth.hasPermission('Medical', 'view')" (click)="setTab('medical')" [class.active]="activeTab === 'medical'" class="app-tab-btn">
-        🩺 {{ t('MedicalIncidents') }}
+        <span>🩺</span>
+        <span class="tab-label-long">{{ t('MedicalIncidents') }}</span>
+        <span class="tab-label-short">वैद्यकीय</span>
       </button>
       <button *ngIf="auth.hasPermission('General', 'view')" (click)="setTab('lost')" [class.active]="activeTab === 'lost'" class="app-tab-btn">
-        🔍 {{ t('LostAndFound') }}
+        <span>🔍</span>
+        <span class="tab-label-long">{{ t('LostAndFound') }}</span>
+        <span class="tab-label-short">Lost</span>
       </button>
       <button *ngIf="isKasAuthority" (click)="setTab('permissions'); loadPermissionMatrix()" [class.active]="activeTab === 'permissions'" class="app-tab-btn">
-        ⚙️ Role Matrix
+        <span>⚙️</span>
+        <span class="tab-label-long">Role Matrix</span>
+        <span class="tab-label-short">Roles</span>
       </button>
       <button *ngIf="isKasAuthority" (click)="setTab('auditLogs')" [class.active]="activeTab === 'auditLogs'" class="app-tab-btn">
         📜 Audit Logs

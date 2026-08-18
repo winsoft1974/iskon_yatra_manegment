@@ -1,4 +1,4 @@
-<div class="animated-fade-in" style="padding: 24px;">
+<div class="animated-fade-in page-container">
   <!-- Locked Banner for No Active/Upcoming Package -->
   <div *ngIf="isEntryLocked" class="glass-panel" style="padding: 14px 20px; margin-bottom: 20px; border-left: 4px solid #ef4444; background: rgba(239,68,68,0.08); display: flex; align-items: center; justify-content: space-between; border-radius: 10px;">
     <div style="display: flex; align-items: center; gap: 10px;">
@@ -12,10 +12,10 @@
   </div>
 
   <!-- Header -->
-  <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+  <div class="page-header">
     <div>
-      <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px;">{{ t('transitTitle') }}</h1>
-      <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Vehicle registration, seat allocation & member management</p>
+      <h1 class="page-title">{{ t('transitTitle') }}</h1>
+      <p class="page-subtitle">🚌 Vehicle registration, seat allocation & member management</p>
     </div>
     <button class="btn btn-primary" (click)="openRegisterVehicleModal()"
             [disabled]="isEntryLocked"
@@ -71,7 +71,7 @@
   <div *ngIf="!loading && activeTab === 'vehicles'">
     
     <!-- Vehicles Data Cards Grid -->
-    <div *ngIf="filteredVehicles.length > 0" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px;">
+    <div *ngIf="filteredVehicles.length > 0" class="hotel-cards-grid">
       
       <div *ngFor="let v of filteredVehicles" 
            (click)="selectVehicleForSeating(v)"

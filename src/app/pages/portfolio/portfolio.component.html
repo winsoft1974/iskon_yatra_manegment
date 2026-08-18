@@ -1,0 +1,460 @@
+<div class="portfolio-page animated-fade-in">
+
+  <!-- ══ HERO SECTION ══ -->
+  <div class="hero-section">
+    <!-- Background decorations -->
+    <div class="hero-bg-blob hero-blob-1"></div>
+    <div class="hero-bg-blob hero-blob-2"></div>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <!-- Badge -->
+      <div class="hero-badge slide-in-up">
+        <span class="badge-dot"></span>
+        <span>Live Production · ISCON Yatra 2026</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="hero-title slide-in-up stagger-1">
+        <span class="text-gradient">ISCON Yatra</span><br/>
+        Management Portal
+      </h1>
+      <p class="hero-subtitle slide-in-up stagger-2">
+        A full-stack pilgrimage management system for organizing, tracking, and managing
+        religious yatras with real-time operations, finance, and volunteer coordination.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta slide-in-up stagger-3">
+        <a routerLink="/login" class="cta-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+          Launch Portal
+        </a>
+        <a href="https://github.com/winsoft1974/iskon_front" target="_blank" class="cta-secondary">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          View Source
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Visual — Mockup -->
+    <div class="hero-mockup slide-in-right stagger-2">
+      <div class="mockup-window">
+        <div class="mockup-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="mockup-url">iscon-yatra.vercel.app</span>
+        </div>
+        <div class="mockup-content">
+          <div class="mockup-sidebar">
+            <div class="ms-logo">🛕</div>
+            <div class="ms-item ms-active"></div>
+            <div class="ms-item"></div>
+            <div class="ms-item"></div>
+            <div class="ms-item"></div>
+            <div class="ms-item"></div>
+          </div>
+          <div class="mockup-main">
+            <div class="mm-header">
+              <div class="mm-title"></div>
+              <div class="mm-btn"></div>
+            </div>
+            <div class="mm-stats">
+              <div class="mm-stat ms-teal"></div>
+              <div class="mm-stat ms-purple"></div>
+              <div class="mm-stat ms-green"></div>
+              <div class="mm-stat ms-orange"></div>
+            </div>
+            <div class="mm-chart">
+              <div class="mm-bar" style="height: 60%;"></div>
+              <div class="mm-bar" style="height: 80%;"></div>
+              <div class="mm-bar" style="height: 45%;"></div>
+              <div class="mm-bar" style="height: 90%;"></div>
+              <div class="mm-bar" style="height: 70%;"></div>
+              <div class="mm-bar" style="height: 55%;"></div>
+            </div>
+            <div class="mm-rows">
+              <div class="mm-row"></div>
+              <div class="mm-row"></div>
+              <div class="mm-row"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STATS BANNER ══ -->
+  <div class="stats-banner slide-in-up">
+    <div *ngFor="let stat of stats; let i = index" class="stat-item" [class]="'stagger-' + (i+1)">
+      <div class="stat-icon-big" [style.background]="stat.color + '20'" [style.border]="'1px solid ' + stat.color + '40'">
+        <span style="font-size: 22px;">{{ stat.icon }}</span>
+      </div>
+      <div>
+        <div class="stat-num" [style.color]="stat.color">{{ stat.value }}</div>
+        <div class="stat-lbl">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FEATURES GRID ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">✨ Features</div>
+      <h2 class="section-title">Everything you need to run a <span class="text-gradient">Yatra</span></h2>
+      <p class="section-desc">From pilgrim registration to finance management — one platform, complete control.</p>
+    </div>
+
+    <div class="features-grid">
+      <div *ngFor="let feature of features; let i = index"
+           class="feature-card-item slide-in-up"
+           [class]="'stagger-' + ((i % 6) + 1)">
+        <div class="feature-icon-wrap" [style.background]="feature.color + '15'" [style.border]="'1px solid ' + feature.color + '30'">
+          <span style="font-size: 26px;">{{ feature.icon }}</span>
+        </div>
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-desc">{{ feature.desc }}</p>
+        <div class="feature-tag" [style.color]="feature.color" [style.borderColor]="feature.color + '40'" [style.background]="feature.color + '10'">
+          Production Ready
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TECH STACK ══ -->
+  <div class="section tech-section">
+    <div class="section-header">
+      <div class="section-badge" style="background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); color: #6366f1;">🛠️ Tech Stack</div>
+      <h2 class="section-title">Built with <span class="text-gradient-purple">modern technologies</span></h2>
+    </div>
+    <div class="tech-grid">
+      <div *ngFor="let tech of techStack" class="tech-chip"
+           [style.background]="tech.color"
+           [style.borderColor]="tech.border"
+           [style.color]="tech.text">
+        <span style="font-size: 18px;">{{ tech.icon }}</span>
+        <span style="font-weight: 700; font-size: 13px;">{{ tech.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CTA FOOTER ══ -->
+  <div class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-content">
+      <div style="font-size: 48px; margin-bottom: 16px; animation: float 3s ease-in-out infinite;">🛕</div>
+      <h2 style="font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: -0.5px;">
+        Ready to experience it?
+      </h2>
+      <p style="font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 28px; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+        Sign in to explore the full ISCON Yatra Management Portal — live, real-time, production-ready.
+      </p>
+      <a routerLink="/login" class="cta-primary" style="background: #fff; color: #0b7989; box-shadow: 0 8px 24px rgba(0,0,0,0.3);">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+        </svg>
+        Sign In to Portal
+      </a>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="portfolio-footer">
+    <div style="font-size: 24px;">🛕</div>
+    <p style="font-size: 13px; color: var(--text-muted); margin: 6px 0 0;">
+      Built with ❤️ by <strong style="color: var(--primary);">Winsoft Technologies</strong>
+      · ISCON Yatra Management Portal · 2026
+    </p>
+  </div>
+
+</div>
+
+<style>
+/* ── Portfolio Page Base ── */
+.portfolio-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  font-family: var(--font-family);
+}
+
+/* ── Hero Section ── */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 80px 60px 60px;
+  background: linear-gradient(145deg, #040a18 0%, #0c1630 40%, #0f172a 100%);
+}
+.hero-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+.hero-blob-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(30,148,164,0.2) 0%, transparent 70%); top: -150px; right: -100px; }
+.hero-blob-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); bottom: -100px; left: -80px; }
+.hero-grid-overlay {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(30,148,164,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30,148,164,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 560px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 20px;
+  background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
+  color: #6ee7b7; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.3px; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #10b981; box-shadow: 0 0 8px #10b981;
+  animation: statusPulse2 2s ease-in-out infinite;
+}
+@keyframes statusPulse2 {
+  0%, 100% { box-shadow: 0 0 6px #10b981; }
+  50%       { box-shadow: 0 0 14px #10b981; }
+}
+
+.hero-title {
+  font-size: 52px; font-weight: 900;
+  color: #ffffff; letter-spacing: -1.5px;
+  line-height: 1.1; margin: 0 0 18px;
+}
+.hero-subtitle {
+  font-size: 16px; color: rgba(255,255,255,0.6);
+  line-height: 1.7; margin: 0 0 32px;
+  font-weight: 400;
+}
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 24px; border-radius: 12px;
+  background: linear-gradient(135deg, #1e94a4 0%, #059669 100%);
+  color: #fff; font-weight: 800; font-size: 15px;
+  text-decoration: none; border: none; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(30,148,164,0.4);
+  transition: all 0.25s;
+}
+.cta-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(30,148,164,0.5); }
+
+.cta-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 24px; border-radius: 12px;
+  background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.8);
+  font-weight: 700; font-size: 15px; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.15); transition: all 0.25s;
+}
+.cta-secondary:hover { background: rgba(255,255,255,0.12); color: #fff; transform: translateY(-2px); }
+
+/* ── Mockup ── */
+.hero-mockup { position: relative; z-index: 2; flex-shrink: 0; }
+.mockup-window {
+  width: 420px; background: #1e293b;
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.mockup-bar {
+  background: #0f172a; padding: 12px 16px;
+  display: flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-red    { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green  { background: #10b981; }
+.mockup-url {
+  margin-left: 10px; background: rgba(255,255,255,0.06);
+  border-radius: 6px; padding: 3px 12px;
+  font-size: 11px; color: rgba(255,255,255,0.4);
+  font-family: monospace;
+}
+.mockup-content { display: flex; height: 280px; }
+.mockup-sidebar {
+  width: 54px; background: #0f172a;
+  display: flex; flex-direction: column;
+  align-items: center; padding: 14px 0; gap: 8px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.ms-logo { font-size: 20px; margin-bottom: 8px; }
+.ms-item {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+}
+.ms-item.ms-active { background: rgba(30,148,164,0.3); border: 1px solid rgba(30,148,164,0.4); }
+.mockup-main { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.mm-header { display: flex; justify-content: space-between; align-items: center; }
+.mm-title { width: 120px; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.1); }
+.mm-btn   { width: 60px; height: 24px; border-radius: 8px; background: rgba(30,148,164,0.4); }
+.mm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mm-stat  { height: 40px; border-radius: 8px; }
+.ms-teal   { background: rgba(30,148,164,0.2); border: 1px solid rgba(30,148,164,0.3); }
+.ms-purple { background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.3); }
+.ms-green  { background: rgba(16,185,129,0.2); border: 1px solid rgba(16,185,129,0.3); }
+.ms-orange { background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.3); }
+.mm-chart  { display: flex; align-items: flex-end; gap: 5px; height: 70px; flex: 1; }
+.mm-bar { flex: 1; background: linear-gradient(180deg, rgba(30,148,164,0.5) 0%, rgba(30,148,164,0.1) 100%); border-radius: 4px 4px 0 0; animation: barGrow 2s ease-out both; }
+.mm-bar:nth-child(odd) { background: linear-gradient(180deg, rgba(99,102,241,0.4) 0%, rgba(99,102,241,0.1) 100%); }
+@keyframes barGrow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); } }
+.mm-rows { display: flex; flex-direction: column; gap: 5px; }
+.mm-row { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.06); }
+.mm-row:last-child { width: 70%; }
+
+/* ── Stats Banner ── */
+.stats-banner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-color);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+.stat-item {
+  background: var(--bg-secondary);
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: background 0.2s;
+}
+.stat-item:hover { background: var(--bg-tertiary); }
+.stat-icon-big {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-num { font-size: 30px; font-weight: 900; letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+.stat-lbl { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Sections ── */
+.section { padding: 80px 60px; }
+.tech-section { background: var(--bg-tertiary); }
+.section-header { text-align: center; max-width: 600px; margin: 0 auto 50px; }
+.section-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 20px;
+  background: rgba(30,148,164,0.1); border: 1px solid rgba(30,148,164,0.25);
+  color: var(--primary); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 34px; font-weight: 900; color: var(--text-primary);
+  letter-spacing: -0.5px; margin: 0 0 12px; line-height: 1.2;
+}
+.section-desc { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin: 0; }
+
+/* ── Features Grid ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.feature-card-item {
+  background: var(--bg-secondary);
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+.feature-card-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(30,148,164,0.25);
+}
+.feature-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  transition: transform 0.3s ease;
+}
+.feature-card-item:hover .feature-icon-wrap { transform: scale(1.1) rotate(-5deg); }
+.feature-title { font-size: 17px; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+.feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0 0 14px; }
+.feature-tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 10px; font-weight: 700;
+  border: 1px solid; text-transform: uppercase; letter-spacing: 0.4px;
+}
+
+/* ── Tech Grid ── */
+.tech-grid {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: center;
+  max-width: 800px; margin: 0 auto;
+}
+.tech-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 12px;
+  border: 1px solid; font-family: var(--font-family);
+  transition: all 0.2s; cursor: default;
+}
+.tech-chip:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+/* ── CTA Section ── */
+.cta-section {
+  position: relative; overflow: hidden;
+  padding: 80px 24px; text-align: center;
+  background: linear-gradient(135deg, #0b1020 0%, #0f172a 50%, #0b1020 100%);
+}
+.cta-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(30,148,164,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-content { position: relative; z-index: 1; }
+
+/* ── Portfolio Footer ── */
+.portfolio-footer {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+/* ── Float animation ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .hero-section { flex-direction: column; padding: 60px 32px; gap: 40px; text-align: center; }
+  .hero-title { font-size: 40px; }
+  .hero-cta { justify-content: center; }
+  .hero-mockup { width: 100%; max-width: 500px; }
+  .mockup-window { width: 100%; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-banner { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 60px 32px; }
+}
+@media (max-width: 640px) {
+  .hero-section { padding: 40px 20px; min-height: auto; }
+  .hero-title { font-size: 30px; }
+  .hero-mockup { display: none; }
+  .features-grid { grid-template-columns: 1fr; }
+  .stats-banner { grid-template-columns: 1fr 1fr; }
+  .section { padding: 40px 16px; }
+  .section-title { font-size: 26px; }
+}
+</style>

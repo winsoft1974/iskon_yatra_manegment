@@ -8,12 +8,14 @@ import { OperationsComponent } from './pages/operations/operations.component';
 import { UsersComponent } from './pages/users/users.component';
 import { LoginComponent } from './pages/login/login.component';
 import { PublicRegisterComponent } from './pages/public-register/public-register.component';
+import { PortfolioComponent } from './pages/portfolio/portfolio.component';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
+  { path: 'login',     component: LoginComponent },
+  { path: 'portfolio', component: PortfolioComponent },
   { path: 'public-register', component: PublicRegisterComponent },
-  { path: 'register', component: PublicRegisterComponent },
+  { path: 'register',  component: PublicRegisterComponent },
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'dashboard',  component: DashboardComponent,  canActivate: [authGuard] },
   { path: 'yatris',     component: YatrisComponent,     canActivate: [authGuard] },
@@ -24,3 +26,4 @@ export const routes: Routes = [
   { path: 'users',      component: UsersComponent,      canActivate: [authGuard] },
   { path: '**', redirectTo: 'dashboard' }
 ];
+

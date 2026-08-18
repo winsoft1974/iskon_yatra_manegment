@@ -1,9 +1,10 @@
-<div class="animated-fade-in" style="padding: 24px;">
+<div class="animated-fade-in page-container">
 
   <!-- ── Header ── -->
-  <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+  <div class="page-header">
      <div>
-       <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.5px;">{{ t('packagesTitle') }}</h1>
+       <h1 class="page-title">{{ t('packagesTitle') }}</h1>
+       <p class="page-subtitle">📦 Tour Package Management</p>
      </div>
      <button class="btn btn-primary" (click)="openCreateModal()">
        {{ t('packagesNewPackage') }}
