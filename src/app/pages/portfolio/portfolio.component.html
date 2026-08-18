@@ -1,6 +1,6 @@
 <div class="portfolio-page animated-fade-in">
 
-  <!-- ══ HERO SECTION ══ -->
+  <!-- ══ HERO SECTION WITH INTERACTIVE PRODUCT SANDBOX ══ -->
   <div class="hero-section">
     <!-- Background decorations -->
     <div class="hero-bg-blob hero-blob-1"></div>
@@ -21,7 +21,7 @@
       </h1>
       <p class="hero-subtitle slide-in-up stagger-2">
         A full-stack pilgrimage management system for organizing, tracking, and managing
-        religious yatras with real-time operations, finance, and volunteer coordination.
+        religious yatras with real-time operations, finance ledger, and volunteer coordination.
       </p>
 
       <!-- CTA Buttons -->
@@ -30,60 +30,155 @@
           <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
           </svg>
-          Launch Portal
+          Launch Live Portal
         </a>
         <a href="https://github.com/winsoft1974/iskon_front" target="_blank" class="cta-secondary">
           <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
           </svg>
-          View Source
+          GitHub Repository
         </a>
       </div>
     </div>
 
-    <!-- Hero Visual — Mockup -->
+    <!-- ══ INTERACTIVE PRODUCT SANDBOX PREVIEWER ══ -->
     <div class="hero-mockup slide-in-right stagger-2">
       <div class="mockup-window">
+
+        <!-- Browser Bar -->
         <div class="mockup-bar">
           <span class="dot dot-red"></span>
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
-          <span class="mockup-url">iscon-yatra.vercel.app</span>
+          <span class="mockup-url">iscon-yatra.vercel.app/demo</span>
         </div>
+
+        <!-- Interactive Sandbox Navigation Tabs -->
+        <div class="sandbox-tabs">
+          <button (click)="activeSandboxTab = 'dashboard'" [class.active]="activeSandboxTab === 'dashboard'">📊 Stats</button>
+          <button (click)="activeSandboxTab = 'yatris'" [class.active]="activeSandboxTab === 'yatris'">👥 Yatris</button>
+          <button (click)="activeSandboxTab = 'finance'" [class.active]="activeSandboxTab === 'finance'">💰 Ledger</button>
+          <button (click)="activeSandboxTab = 'scanner'" [class.active]="activeSandboxTab === 'scanner'">📷 Scanner</button>
+          <button (click)="activeSandboxTab = 'ai'" [class.active]="activeSandboxTab === 'ai'">🤖 AI Voice</button>
+        </div>
+
+        <!-- Dynamic Sandbox Screen Container -->
         <div class="mockup-content">
-          <div class="mockup-sidebar">
-            <div class="ms-logo">🛕</div>
-            <div class="ms-item ms-active"></div>
-            <div class="ms-item"></div>
-            <div class="ms-item"></div>
-            <div class="ms-item"></div>
-            <div class="ms-item"></div>
+
+          <!-- 1. Dashboard View -->
+          <div *ngIf="activeSandboxTab === 'dashboard'" class="sandbox-screen animated-fade-in">
+            <div class="sb-header">
+              <div>
+                <h4 style="margin: 0; font-weight: 800; color: #fff; font-size: 13px;">ISCON Vrindavan Yatra 2026</h4>
+                <p style="margin: 0; font-size: 10px; color: rgba(255,255,255,0.5);">Real-time Management Overview</p>
+              </div>
+              <span class="sb-live-tag">● Live Sync</span>
+            </div>
+            <div class="sb-stats-grid">
+              <div class="sb-stat ms-teal">
+                <span class="sbs-val">650</span>
+                <span class="sbs-lbl">Yatris</span>
+              </div>
+              <div class="sb-stat ms-purple">
+                <span class="sbs-val">14</span>
+                <span class="sbs-lbl">Buses</span>
+              </div>
+              <div class="sb-stat ms-green">
+                <span class="sbs-val">8</span>
+                <span class="sbs-lbl">Ashrams</span>
+              </div>
+              <div class="sb-stat ms-orange">
+                <span class="sbs-val">₹4.2L</span>
+                <span class="sbs-lbl">Budget</span>
+              </div>
+            </div>
+            <div class="sb-chart-preview">
+              <div class="sb-chart-bar" style="height: 70%;" title="Day 1"></div>
+              <div class="sb-chart-bar" style="height: 90%;" title="Day 2"></div>
+              <div class="sb-chart-bar" style="height: 60%;" title="Day 3"></div>
+              <div class="sb-chart-bar" style="height: 100%;" title="Day 4"></div>
+              <div class="sb-chart-bar" style="height: 85%;" title="Day 5"></div>
+            </div>
           </div>
-          <div class="mockup-main">
-            <div class="mm-header">
-              <div class="mm-title"></div>
-              <div class="mm-btn"></div>
+
+          <!-- 2. Yatris List View -->
+          <div *ngIf="activeSandboxTab === 'yatris'" class="sandbox-screen animated-fade-in">
+            <div class="sb-header">
+              <h4 style="margin: 0; font-weight: 800; color: #fff; font-size: 13px;">👥 Registered Pilgrims (650)</h4>
+              <span class="sb-btn">+ Register</span>
             </div>
-            <div class="mm-stats">
-              <div class="mm-stat ms-teal"></div>
-              <div class="mm-stat ms-purple"></div>
-              <div class="mm-stat ms-green"></div>
-              <div class="mm-stat ms-orange"></div>
-            </div>
-            <div class="mm-chart">
-              <div class="mm-bar" style="height: 60%;"></div>
-              <div class="mm-bar" style="height: 80%;"></div>
-              <div class="mm-bar" style="height: 45%;"></div>
-              <div class="mm-bar" style="height: 90%;"></div>
-              <div class="mm-bar" style="height: 70%;"></div>
-              <div class="mm-bar" style="height: 55%;"></div>
-            </div>
-            <div class="mm-rows">
-              <div class="mm-row"></div>
-              <div class="mm-row"></div>
-              <div class="mm-row"></div>
+            <div class="sb-yatri-list">
+              <div class="sb-yatri-row">
+                <span class="sb-avatar">R</span>
+                <div style="flex: 1;">
+                  <div style="font-size: 11px; font-weight: 700; color: #fff;">Radha Kripa Das</div>
+                  <div style="font-size: 9px; color: rgba(255,255,255,0.5);">Bus #2 · Room 304 · Mumbai</div>
+                </div>
+                <span class="sb-badge-teal">QR Verified</span>
+              </div>
+              <div class="sb-yatri-row">
+                <span class="sb-avatar" style="background: var(--gradient-accent);">M</span>
+                <div style="flex: 1;">
+                  <div style="font-size: 11px; font-weight: 700; color: #fff;">Madhav Priya Devi</div>
+                  <div style="font-size: 9px; color: rgba(255,255,255,0.5);">Bus #1 · Room 102 · Pune</div>
+                </div>
+                <span class="sb-badge-teal">QR Verified</span>
+              </div>
+              <div class="sb-yatri-row">
+                <span class="sb-avatar" style="background: var(--gradient-warm);">G</span>
+                <div style="flex: 1;">
+                  <div style="font-size: 11px; font-weight: 700; color: #fff;">Gauranga Sundar</div>
+                  <div style="font-size: 9px; color: rgba(255,255,255,0.5);">Bus #4 · Room 205 · Bangalore</div>
+                </div>
+                <span class="sb-badge-purple">In Transit</span>
+              </div>
             </div>
           </div>
+
+          <!-- 3. Finance View -->
+          <div *ngIf="activeSandboxTab === 'finance'" class="sandbox-screen animated-fade-in">
+            <div class="sb-header">
+              <h4 style="margin: 0; font-weight: 800; color: #fff; font-size: 13px;">💰 Yatra Finance Ledger</h4>
+              <span class="sb-badge-green">Balance: ₹1,45,000</span>
+            </div>
+            <div class="sb-ledger-list">
+              <div class="sb-ledger-item">
+                <span>🍲 Food & Prasadam Dept</span>
+                <span style="color: #ef4444; font-weight: 700;">-₹45,000</span>
+              </div>
+              <div class="sb-ledger-item">
+                <span>🚌 Transit Bus Advance</span>
+                <span style="color: #ef4444; font-weight: 700;">-₹80,000</span>
+              </div>
+              <div class="sb-ledger-item">
+                <span>🎫 Devotee Registration</span>
+                <span style="color: #10b981; font-weight: 700;">+₹2,70,000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. QR Scanner View -->
+          <div *ngIf="activeSandboxTab === 'scanner'" class="sandbox-screen animated-fade-in" style="text-align: center; justify-content: center; display: flex; flex-direction: column; align-items: center;">
+            <div class="sb-scanner-box">
+              <div class="sb-scanner-laser"></div>
+              <span style="font-size: 32px;">📷</span>
+            </div>
+            <p style="margin: 8px 0 0; font-size: 11px; font-weight: 700; color: #10b981;">● Camera Active · Ready to Scan QR</p>
+            <p style="margin: 2px 0 0; font-size: 9px; color: rgba(255,255,255,0.5);">Scan speed < 0.5s · Instant Audio Beep</p>
+          </div>
+
+          <!-- 5. AI Voice Assistant View -->
+          <div *ngIf="activeSandboxTab === 'ai'" class="sandbox-screen animated-fade-in">
+            <div class="sb-header">
+              <h4 style="margin: 0; font-weight: 800; color: #fff; font-size: 13px;">🤖 Yatra Helper AI</h4>
+              <span class="sb-badge-teal">🎙️ Voice Active</span>
+            </div>
+            <div class="sb-chat-bubbles">
+              <div class="sb-chat-user">"Which bus is assigned to me?"</div>
+              <div class="sb-chat-bot">🤖 You are in Bus #2 (Seat 14A). Bus departs at 6:00 AM from Ashram Gate.</div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -102,16 +197,51 @@
     </div>
   </div>
 
-  <!-- ══ FEATURES GRID ══ -->
+  <!-- ══ SYSTEM WORKFLOW ARCHITECTURE DIAGRAM ══ -->
+  <div class="section workflow-section">
+    <div class="section-header">
+      <div class="section-badge">🔄 Architecture & Data Flow</div>
+      <h2 class="section-title">End-to-End <span class="text-gradient">Pilgrimage Workflow</span></h2>
+      <p class="section-desc">How ISCON Yatra Portal manages hundreds of devotees seamlessly from registration to checkout.</p>
+    </div>
+
+    <div class="workflow-grid">
+      <div *ngFor="let step of workflowSteps; let i = index" class="workflow-card slide-in-up" [class]="'stagger-' + (i+1)">
+        <div class="workflow-step-badge" [style.background]="step.color + '20'" [style.color]="step.color" [style.borderColor]="step.color + '40'">
+          Step {{ step.step }}
+        </div>
+        <div class="workflow-icon" [style.background]="step.color + '15'">
+          <span>{{ step.icon }}</span>
+        </div>
+        <h3 class="workflow-title">{{ step.title }}</h3>
+        <p class="workflow-desc">{{ step.desc }}</p>
+        <div *ngIf="i < workflowSteps.length - 1" class="workflow-connector-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CATEGORIZED FEATURES GRID WITH MODAL PREVIEW ══ -->
   <div class="section">
     <div class="section-header">
-      <div class="section-badge">✨ Features</div>
-      <h2 class="section-title">Everything you need to run a <span class="text-gradient">Yatra</span></h2>
-      <p class="section-desc">From pilgrim registration to finance management — one platform, complete control.</p>
+      <div class="section-badge">✨ Core Features</div>
+      <h2 class="section-title">Everything needed to run a <span class="text-gradient">Holy Yatra</span></h2>
+      <p class="section-desc">Filter features by category or click on any card to view detailed specs.</p>
+
+      <!-- Category Filter Chips -->
+      <div class="category-chip-bar">
+        <button *ngFor="let cat of categories"
+                (click)="setCategory(cat.id)"
+                [class.active]="activeCategory === cat.id"
+                class="category-chip">
+          <span>{{ cat.icon }}</span>
+          <span>{{ cat.label }}</span>
+        </button>
+      </div>
     </div>
 
     <div class="features-grid">
-      <div *ngFor="let feature of features; let i = index"
+      <div *ngFor="let feature of filteredFeatures; let i = index"
+           (click)="openFeatureModal(feature)"
            class="feature-card-item slide-in-up"
            [class]="'stagger-' + ((i % 6) + 1)">
         <div class="feature-icon-wrap" [style.background]="feature.color + '15'" [style.border]="'1px solid ' + feature.color + '30'">
@@ -119,26 +249,109 @@
         </div>
         <h3 class="feature-title">{{ feature.title }}</h3>
         <p class="feature-desc">{{ feature.desc }}</p>
-        <div class="feature-tag" [style.color]="feature.color" [style.borderColor]="feature.color + '40'" [style.background]="feature.color + '10'">
-          Production Ready
+        <div class="feature-footer-bar">
+          <span class="feature-metric-pill" [style.color]="feature.color" [style.borderColor]="feature.color + '30'">
+            {{ feature.metrics }}
+          </span>
+          <span class="feature-arrow">→</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ══ TECH STACK ══ -->
+  <!-- ══ REAL YATRA CASE STUDIES & IMPACT ══ -->
+  <div class="section case-studies-section">
+    <div class="section-header">
+      <div class="section-badge" style="background: rgba(245,158,11,0.12); color: #d97706; border-color: rgba(245,158,11,0.3);">
+        🛕 Case Studies
+      </div>
+      <h2 class="section-title">Deployed on <span class="text-gradient-purple">Major Pilgrimages</span></h2>
+      <p class="section-desc">Real-world impact across ISCON yatras with zero downtime and full transparency.</p>
+    </div>
+
+    <div class="case-studies-grid">
+      <div *ngFor="let cs of caseStudies" class="case-card" [style.background]="cs.gradient">
+        <div class="cs-top">
+          <span class="cs-icon">{{ cs.icon }}</span>
+          <div>
+            <h3 class="cs-title">{{ cs.title }}</h3>
+            <p class="cs-loc">📍 {{ cs.location }}</p>
+          </div>
+          <span class="cs-yatris-badge">{{ cs.yatris }}</span>
+        </div>
+        <div class="cs-highlight">
+          ⚡ {{ cs.highlight }}
+        </div>
+        <div class="cs-tags">
+          <span *ngFor="let tag of cs.tags" class="cs-tag">✓ {{ tag }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ INTERACTIVE AI VOICE DEMO WIDGET ══ -->
+  <div class="section ai-sandbox-section">
+    <div class="section-header">
+      <div class="section-badge" style="background: rgba(236,72,153,0.12); color: #db2777; border-color: rgba(236,72,153,0.3);">
+        🤖 Interactive AI Demo
+      </div>
+      <h2 class="section-title">Test the <span class="text-gradient">Yatra Helper AI</span> Live</h2>
+      <p class="section-desc">Click any sample question below to test how our AI answers yatri inquiries in real-time.</p>
+    </div>
+
+    <div class="ai-demo-box glass-panel">
+      <div class="ai-demo-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 24px;">🤖</span>
+          <div>
+            <div style="font-weight: 800; color: #fff; font-size: 14px;">Yatra Helper AI Sandbox</div>
+            <div style="font-size: 10px; color: #10b981; font-weight: 700;">● READY TO ANSWER</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Prompts -->
+      <div class="ai-prompt-pills">
+        <button (click)="runAiDemoPrompt('Where is my room allocation?')" class="ai-prompt-btn">🏨 Where is my room?</button>
+        <button (click)="runAiDemoPrompt('Which bus is assigned to me?')" class="ai-prompt-btn">🚌 Which bus is mine?</button>
+        <button (click)="runAiDemoPrompt('When is Prasadam served?')" class="ai-prompt-btn">🍽️ When is Prasadam?</button>
+        <button (click)="runAiDemoPrompt('Hare Krishna!')" class="ai-prompt-btn">🙏 Hare Krishna!</button>
+      </div>
+
+      <!-- Demo Output Screen -->
+      <div class="ai-demo-output">
+        <div *ngIf="aiDemoInput" class="ai-msg user-msg">
+          👤 {{ aiDemoInput }}
+        </div>
+        <div *ngIf="aiDemoActive" class="ai-msg bot-msg loading-dots">
+          <span>Thinking</span><span>.</span><span>.</span><span>.</span>
+        </div>
+        <div *ngIf="aiDemoReply && !aiDemoActive" class="ai-msg bot-msg">
+          {{ aiDemoReply }}
+        </div>
+        <div *ngIf="!aiDemoInput" style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 20px 0;">
+          👈 Click any question above to run the live AI Assistant demo
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TECH STACK GRID ══ -->
   <div class="section tech-section">
     <div class="section-header">
-      <div class="section-badge" style="background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); color: #6366f1;">🛠️ Tech Stack</div>
-      <h2 class="section-title">Built with <span class="text-gradient-purple">modern technologies</span></h2>
+      <div class="section-badge" style="background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); color: #6366f1;">🛠️ Production Architecture</div>
+      <h2 class="section-title">Built with <span class="text-gradient-purple">Modern Technologies</span></h2>
     </div>
-    <div class="tech-grid">
-      <div *ngFor="let tech of techStack" class="tech-chip"
+    <div class="tech-grid-enhanced">
+      <div *ngFor="let tech of techStack" class="tech-card-item"
            [style.background]="tech.color"
-           [style.borderColor]="tech.border"
-           [style.color]="tech.text">
-        <span style="font-size: 18px;">{{ tech.icon }}</span>
-        <span style="font-weight: 700; font-size: 13px;">{{ tech.name }}</span>
+           [style.borderColor]="tech.border">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-size: 24px;">{{ tech.icon }}</span>
+          <span class="tech-category-tag" [style.color]="tech.text">{{ tech.category }}</span>
+        </div>
+        <h4 style="margin: 0 0 4px; font-size: 15px; font-weight: 800;" [style.color]="tech.text">{{ tech.name }}</h4>
+        <p style="margin: 0; font-size: 11.5px; color: var(--text-muted); font-weight: 500;">{{ tech.desc }}</p>
       </div>
     </div>
   </div>
@@ -149,16 +362,16 @@
     <div class="cta-content">
       <div style="font-size: 48px; margin-bottom: 16px; animation: float 3s ease-in-out infinite;">🛕</div>
       <h2 style="font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: -0.5px;">
-        Ready to experience it?
+        Ready to experience it live?
       </h2>
-      <p style="font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 28px; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-        Sign in to explore the full ISCON Yatra Management Portal — live, real-time, production-ready.
+      <p style="font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 28px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+        Sign in to explore the complete ISCON Yatra Management Portal with live data, QR scanner, and finance ledger.
       </p>
       <a routerLink="/login" class="cta-primary" style="background: #fff; color: #0b7989; box-shadow: 0 8px 24px rgba(0,0,0,0.3);">
         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
         </svg>
-        Sign In to Portal
+        Sign In to Production Portal
       </a>
     </div>
   </div>
@@ -167,11 +380,42 @@
   <div class="portfolio-footer">
     <div style="font-size: 24px;">🛕</div>
     <p style="font-size: 13px; color: var(--text-muted); margin: 6px 0 0;">
-      Built with ❤️ by <strong style="color: var(--primary);">Winsoft Technologies</strong>
+      Engineered by <strong style="color: var(--primary);">Winsoft Technologies</strong>
       · ISCON Yatra Management Portal · 2026
     </p>
   </div>
 
 </div>
 
+<!-- ══ FEATURE DETAIL MODAL ══ -->
+<div *ngIf="selectedFeature" class="modal-backdrop animated-fade-in" (click)="closeFeatureModal()"
+     style="position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px;">
+  <div class="modal-premium scale-in" (click)="$event.stopPropagation()" style="max-width: 520px; width: 100%; padding: 24px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;" [style.background]="selectedFeature.color + '20'">
+          {{ selectedFeature.icon }}
+        </div>
+        <div>
+          <h3 style="margin: 0; font-size: 17px; font-weight: 800; color: var(--text-primary);">{{ selectedFeature.title }}</h3>
+          <span style="font-size: 10px; font-weight: 700; text-transform: uppercase;" [style.color]="selectedFeature.color">{{ selectedFeature.category }}</span>
+        </div>
+      </div>
+      <button (click)="closeFeatureModal()" style="border: none; background: var(--bg-tertiary); border-radius: 50%; width: 32px; height: 32px; cursor: pointer;">✕</button>
+    </div>
 
+    <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+      {{ selectedFeature.longDesc }}
+    </p>
+
+    <div style="background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;">
+      <div style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Performance & Capability</div>
+      <div style="font-size: 13px; font-weight: 800;" [style.color]="selectedFeature.color">⚡ {{ selectedFeature.metrics }}</div>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button (click)="closeFeatureModal()" class="btn btn-outline" style="padding: 8px 18px; font-weight: 700;">Close</button>
+      <a routerLink="/login" (click)="closeFeatureModal()" class="btn btn-primary" style="padding: 8px 20px; font-weight: 800;">Try Live Demo →</a>
+    </div>
+  </div>
+</div>
