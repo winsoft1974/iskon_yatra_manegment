@@ -58,6 +58,131 @@ export class AppComponent implements OnInit, OnDestroy {
   get isKasAuthority(): boolean { return this.auth.isKasAuthority(); }
   get isLoginPage(): boolean { return this.router.url.includes('/login') || !this.isLoggedIn; }
 
+  // ── Spotlight Search (Ctrl + K / Cmd + K) State & Methods ──
+  isSpotlightOpen = false;
+  spotlightQuery = '';
+  spotlightResults: any[] = [];
+  spotlightData: { yatris: any[], hotels: any[], vehicles: any[], packages: any[] } = {
+    yatris: [], hotels: [], vehicles: [], packages: []
+  };
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardShortcuts(event: KeyboardEvent) {
+    // Ctrl + K or Cmd + K to open Spotlight Search
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.toggleSpotlight();
+    } else if (event.key === 'Escape' && this.isSpotlightOpen) {
+      this.isSpotlightOpen = false;
+    }
+  }
+
+  toggleSpotlight() {
+    this.isSpotlightOpen = !this.isSpotlightOpen;
+    if (this.isSpotlightOpen) {
+      this.spotlightQuery = '';
+      this.loadSpotlightData();
+    }
+  }
+
+  loadSpotlightData() {
+    forkJoin({
+      yatris: this.apiService.getAll<any>('Yatris').pipe(catchError(() => of([]))),
+      hotels: this.apiService.getAll<any>('Hotels').pipe(catchError(() => of([]))),
+      vehicles: this.apiService.getAll<any>('Vehicles').pipe(catchError(() => of([]))),
+      packages: this.apiService.getAll<any>('Packages').pipe(catchError(() => of([])))
+    }).subscribe(res => {
+      this.spotlightData = res;
+      this.filterSpotlightResults();
+    });
+  }
+
+  filterSpotlightResults() {
+    const q = (this.spotlightQuery || '').toLowerCase().trim();
+    const results: any[] = [];
+
+    // Quick Command Actions
+    const commands = [
+      { type: 'cmd', icon: '📊', title: 'Go to Dashboard Overview', route: '/dashboard' },
+      { type: 'cmd', icon: '👥', title: 'Manage Pilgrims & Yatris', route: '/yatris' },
+      { type: 'cmd', icon: '📦', title: 'Tour Packages Management', route: '/packages' },
+      { type: 'cmd', icon: '🏨', title: 'Ashrams & Room Allocation', route: '/hotels' },
+      { type: 'cmd', icon: '🚌', title: 'Transit Buses & Fleet Matrix', route: '/transit' },
+      { type: 'cmd', icon: '💸', title: 'Operations & Ledger Expenses', route: '/operations' },
+      { type: 'cmd', icon: '⚙️', title: 'Open System Settings & Language', action: 'settings' },
+      { type: 'cmd', icon: '🤖', title: 'Open Yatra AI Voice Helper', action: 'ai' },
+    ];
+
+    commands.forEach(cmd => {
+      if (!q || cmd.title.toLowerCase().includes(q)) {
+        results.push(cmd);
+      }
+    });
+
+    // Search Yatris
+    if (q) {
+      (this.spotlightData.yatris || []).forEach(y => {
+        const name = (y.name || '').toLowerCase();
+        const city = (y.city || '').toLowerCase();
+        const phone = (y.mobile || y.phone || '').toLowerCase();
+        if (name.includes(q) || city.includes(q) || phone.includes(q)) {
+          results.push({
+            type: 'yatri',
+            icon: '👤',
+            title: y.name,
+            subtitle: `Yatri ID #${y.id} · ${y.city || 'Devotee'} · ${y.mobile || ''}`,
+            route: '/yatris',
+            item: y
+          });
+        }
+      });
+
+      // Search Vehicles
+      (this.spotlightData.vehicles || []).forEach(v => {
+        const name = (v.name || v.vehicleName || '').toLowerCase();
+        const num = (v.vehicleNumber || v.number || '').toLowerCase();
+        if (name.includes(q) || num.includes(q)) {
+          results.push({
+            type: 'vehicle',
+            icon: '🚌',
+            title: v.name || v.vehicleName,
+            subtitle: `Plate #${v.vehicleNumber || ''} · Driver: ${v.driverName || 'Assigned'}`,
+            route: '/transit',
+            item: v
+          });
+        }
+      });
+
+      // Search Hotels
+      (this.spotlightData.hotels || []).forEach(h => {
+        const name = (h.name || '').toLowerCase();
+        if (name.includes(q)) {
+          results.push({
+            type: 'hotel',
+            icon: '🏨',
+            title: h.name,
+            subtitle: `Ashram Stay · Total Rooms: ${h.totalRooms || 'N/A'}`,
+            route: '/hotels',
+            item: h
+          });
+        }
+      });
+    }
+
+    this.spotlightResults = results.slice(0, 10);
+  }
+
+  selectSpotlightResult(res: any) {
+    this.isSpotlightOpen = false;
+    if (res.action === 'settings') {
+      this.toggleSettingsPanel(null);
+    } else if (res.action === 'ai') {
+      this.toggleChatbot();
+    } else if (res.route) {
+      this.router.navigateByUrl(res.route);
+    }
+  }
+
   // ── Role & Member Permissions Matrix Modal State & Logic ──
   showPermissionModal = false;
   permissionMatrix: any[] = [];
@@ -397,9 +522,11 @@ export class AppComponent implements OnInit, OnDestroy {
     localStorage.setItem('app_install_dismissed', Date.now().toString());
   }
 
-  toggleSettingsPanel(event: MouseEvent) {
-    event.stopPropagation();
-    event.preventDefault();
+  toggleSettingsPanel(event?: MouseEvent | null) {
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
     this.showSettings = !this.showSettings;
   }
 

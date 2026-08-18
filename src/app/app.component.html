@@ -200,6 +200,19 @@
 
       <!-- ── Clean Right Controls ── -->
       <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+
+        <!-- 🔍 Global Spotlight Search Button (Ctrl + K) -->
+        <button (click)="toggleSpotlight()" title="Search Yatris, Buses, Ashrams... (Ctrl+K)" class="spotlight-header-btn"
+                style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1.5px solid rgba(30,148,164,0.3);
+                       background: rgba(30,148,164,0.08); color: var(--text-primary); display: flex;
+                       align-items: center; gap: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; font-family: var(--font-family);">
+          <svg style="width: 15px; height: 15px; color: var(--primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span style="display: inline-block;">Search yatra...</span>
+          <kbd style="font-size: 10px; font-weight: 800; background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 6px; color: var(--primary);">Ctrl K</kbd>
+        </button>
+
         <!-- Settings Button -->
         <button (click)="toggleSettingsPanel($event)" title="Settings & Language Preferences"
                 style="width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--border-color);
@@ -642,5 +655,45 @@
     <button (click)="showSettings = false" class="btn btn-gradient" style="width: 100%; height: 42px; font-size: 14px; font-weight: 700; border-radius: 12px; margin-top: 4px;">
       ✓ Done
     </button>
+  </div>
+</div>
+
+<!-- ══ GLOBAL SPOTLIGHT SEARCH MODAL (Ctrl + K / Cmd + K) ══ -->
+<div *ngIf="isSpotlightOpen" class="modal-backdrop animated-fade-in" (click)="isSpotlightOpen = false"
+     style="position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(8px); display: flex; align-items: flex-start; justify-content: center; z-index: 100000; padding: 60px 16px 20px;">
+
+  <div class="glass-panel scale-in" (click)="$event.stopPropagation()"
+       style="max-width: 580px; width: 100%; border-radius: 20px; padding: 0; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4); border: 1.5px solid rgba(30,148,164,0.4); background: var(--bg-secondary);">
+
+    <!-- Search Input Bar -->
+    <div style="display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-secondary); gap: 12px;">
+      <svg style="width: 22px; height: 22px; color: var(--primary); flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input type="text" [(ngModel)]="spotlightQuery" (ngModelChange)="filterSpotlightResults()"
+             placeholder="Search Yatris, Buses, Ashrams, Packages, or Actions..."
+             autoFocus
+             style="flex: 1; border: none; background: transparent; font-size: 16px; font-weight: 600; color: var(--text-primary); outline: none; font-family: var(--font-family);" />
+      <span style="font-size: 10px; font-weight: 800; background: var(--bg-tertiary); border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 6px; color: var(--text-muted);">ESC</span>
+    </div>
+
+    <!-- Results List -->
+    <div style="max-height: 380px; overflow-y: auto; padding: 8px 10px;">
+      <div *ngIf="spotlightResults.length === 0" style="padding: 30px; text-align: center; color: var(--text-muted); font-size: 13.5px;">
+        🔍 No matching results found for "{{ spotlightQuery }}"
+      </div>
+
+      <div *ngFor="let res of spotlightResults" (click)="selectSpotlightResult(res)"
+           class="spotlight-result-row"
+           style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; cursor: pointer; transition: background 0.15s; margin-bottom: 4px;">
+        <span style="font-size: 20px; width: 36px; height: 36px; border-radius: 10px; background: rgba(30,148,164,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">{{ res.icon }}</span>
+        <div style="flex: 1; min-width: 0;">
+          <div style="font-size: 13.5px; font-weight: 700; color: var(--text-primary);">{{ res.title }}</div>
+          <div *ngIf="res.subtitle" style="font-size: 11px; color: var(--text-muted); font-weight: 500;">{{ res.subtitle }}</div>
+        </div>
+        <span style="font-size: 11px; font-weight: 800; color: var(--primary); background: rgba(30,148,164,0.1); padding: 3px 9px; border-radius: 6px;">Jump →</span>
+      </div>
+    </div>
+
   </div>
 </div>
