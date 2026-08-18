@@ -89,6 +89,16 @@
         <span>User Management</span>
       </a>
 
+      <!-- Administration section -->
+      <div *ngIf="isKasAuthority" class="sidebar-nav-section-title" style="margin-top: 12px;">Admin & Roles</div>
+
+      <a *ngIf="isKasAuthority" (click)="openPermissionModal(); closeMobileMenu()" class="sidebar-link-enhanced" style="cursor: pointer;">
+        <svg style="width: 17px; height: 17px; flex-shrink: 0; color: #10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        <span>Role Permission Matrix</span>
+      </a>
+
       <!-- Portfolio Link -->
       <div class="sidebar-nav-section-title" style="margin-top: 12px;">More</div>
       <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMobileMenu()" class="sidebar-link-enhanced">
@@ -132,16 +142,16 @@
   <!-- ══ MAIN CONTENT WRAPPER ══ -->
   <div style="flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; min-width: 0;">
 
-    <!-- ══ PREMIUM TOP HEADER ══ -->
+    <!-- ══ PREMIUM CLEAN TOP HEADER ══ -->
     <header *ngIf="!isLoginPage" class="app-header glass-premium"
-      style="height: 64px; min-height: 64px; border-radius: 0; border: none;
+      style="height: 60px; min-height: 60px; border-radius: 0; border: none;
              border-bottom: 1px solid var(--border-color);
              display: flex; align-items: center; justify-content: space-between;
-             padding: 0 20px;
+             padding: 0 16px;
              background: linear-gradient(90deg, rgba(30,148,164,0.04) 0%, var(--bg-secondary) 50%, rgba(5,150,105,0.03) 100%);
-             flex-wrap: nowrap; gap: 12px; overflow-x: auto; white-space: nowrap; position: relative; z-index: 200;">
+             flex-wrap: nowrap; gap: 12px; position: relative; z-index: 200;">
 
-      <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0; min-width: 0;">
         <!-- Mobile Menu Hamburger Button -->
         <button class="mobile-menu-btn" (click)="toggleMobileMenu()" title="Toggle Menu">
           <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -149,35 +159,39 @@
           </svg>
         </button>
 
-        <!-- Global Package Dropdown -->
-        <div class="active-tour-wrapper" style="display: flex; align-items: center; gap: 8px; border-left: 1px solid var(--border-color); padding-left: 16px;">
-          <svg style="width: 14px; height: 14px; color: var(--primary); flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
-          </svg>
-          <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;">{{ t('activeTour') }}</span>
+        <!-- Clean Tour Package Dropdown -->
+        <div class="active-tour-wrapper" style="display: flex; align-items: center; gap: 6px; border-left: 1px solid var(--border-color); padding-left: 10px;">
+          <span style="font-size: 14px;">📦</span>
           <select [ngModel]="selectedPackageId" (ngModelChange)="onPackageChange($event)"
                   [disabled]="packages.length === 0 || !isKasAuthority"
-                  style="min-width: 180px; max-width: 260px; height: 34px; padding: 0 12px;
-                         font-size: 13px; font-weight: 600; border-radius: 8px;
-                         background: var(--bg-tertiary); border: 1.5px solid rgba(30,148,164,0.3);
-                         color: var(--text-primary); outline: none; cursor: pointer;">
+                  style="min-width: 140px; max-width: 240px; height: 36px; padding: 0 10px;
+                         font-size: 13px; font-weight: 700; border-radius: 10px;
+                         background: var(--bg-tertiary); border: 1.5px solid rgba(30,148,164,0.35);
+                         color: var(--text-primary); outline: none; cursor: pointer; text-overflow: ellipsis;">
             <option *ngIf="isKasAuthority" value="">{{ packages.length === 0 ? t('loading') : t('allPackages') }}</option>
             <option *ngFor="let pkg of packages" [value]="pkg.id">{{ pkg.name }}</option>
           </select>
         </div>
       </div>
 
-      <!-- ── User profile + Action Buttons ── -->
-      <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative;">
+      <!-- ── Right Controls ── -->
+      <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
 
-        <!-- User info text -->
-        <div style="text-align: right; display: none;" class="user-info-text">
-          <p style="font-size: 12px; font-weight: 700; color: var(--text-primary); line-height: 1.2;">{{ currentFullName }}</p>
-          <p style="font-size: 10px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;">{{ roleBadge }}</p>
-        </div>
+        <!-- User Management Button (Desktop only) -->
+        <button *ngIf="isKasAuthority"
+                routerLink="/users" class="header-extra-btn"
+                style="height: 34px; padding: 0 10px; border-radius: 8px; border: 1.5px solid rgba(99,102,241,0.3);
+                       background: rgba(99,102,241,0.08); color: #6366f1; align-items: center;
+                       gap: 6px; cursor: pointer; font-size: 12px; font-weight: 700; font-family: var(--font-family);"
+                title="User Accounts Management">
+          <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 100 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          Users
+        </button>
 
         <!-- User Avatar -->
-        <div class="user-avatar">
+        <div class="user-avatar" title="{{ currentFullName }} ({{ roleBadge }})">
           {{ currentFullName.charAt(0).toUpperCase() }}
           <div class="online-dot"></div>
         </div>
