@@ -2403,31 +2403,149 @@ router-outlet + * {
 }
 .cta-content { position: relative; z-index: 1; }
 
-.portfolio-footer {
-  text-align: center;
-  padding: 32px 24px;
-  border-top: 1px solid var(--border-color);
+/* ══════════════════════════════════════════════════════════════
+   🎨 ICON-LOGO ACTION TOOLBAR & TOOLTIPS SYSTEM
+   ══════════════════════════════════════════════════════════════ */
+.icon-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-color);
   background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  white-space: nowrap;
+  font-family: var(--font-family);
 }
 
-@media (max-width: 1024px) {
-  .hero-section { flex-direction: column; padding: 60px 32px; gap: 40px; text-align: center; }
-  .hero-title { font-size: 40px; }
-  .hero-cta { justify-content: center; }
-  .hero-mockup { width: 100%; max-width: 500px; }
-  .mockup-window { width: 100%; }
-  .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .stats-banner { grid-template-columns: repeat(2, 1fr); }
-  .section { padding: 60px 32px; }
+.icon-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  border-color: var(--primary);
 }
-@media (max-width: 640px) {
-  .hero-section { padding: 40px 20px; min-height: auto; }
-  .hero-title { font-size: 30px; }
-  .hero-mockup { display: none; }
-  .features-grid { grid-template-columns: 1fr; }
-  .stats-banner { grid-template-columns: 1fr 1fr; }
-  .section { padding: 40px 16px; }
-  .section-title { font-size: 26px; }
+
+.icon-action-btn:active { transform: translateY(0); }
+
+.icon-action-btn .btn-icon-badge {
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
 }
+
+/* Variant styles for icon action buttons */
+.btn-icon-teal { background: rgba(30,148,164,0.08); border-color: rgba(30,148,164,0.3); color: #0b7989; }
+.btn-icon-teal:hover { background: rgba(30,148,164,0.18); border-color: #1e94a4; color: #0b7989; }
+
+.btn-icon-indigo { background: rgba(99,102,241,0.08); border-color: rgba(99,102,241,0.3); color: #4f46e5; }
+.btn-icon-indigo:hover { background: rgba(99,102,241,0.18); border-color: #6366f1; color: #4f46e5; }
+
+.btn-icon-amber { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); color: #d97706; }
+.btn-icon-amber:hover { background: rgba(245,158,11,0.18); border-color: #f59e0b; color: #b45309; }
+
+.btn-icon-emerald { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.3); color: #059669; }
+.btn-icon-emerald:hover { background: rgba(16,185,129,0.18); border-color: #10b981; color: #047857; }
+
+.btn-icon-blue { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.3); color: #2563eb; }
+.btn-icon-blue:hover { background: rgba(59,130,246,0.18); border-color: #3b82f6; color: #1d4ed8; }
+
+.btn-icon-rose { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.3); color: #dc2626; }
+.btn-icon-rose:hover { background: rgba(239,68,68,0.18); border-color: #ef4444; color: #b91c1c; }
+
+/* Custom CSS Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  z-index: 9999;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Action Toolbar Container */
+.action-toolbar-clean {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Icon Segmented Tab Bar */
+.icon-tab-bar {
+  display: flex;
+  gap: 6px;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--shadow-card);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 20px;
+}
+.icon-tab-bar::-webkit-scrollbar { display: none; }
+
+.icon-tab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  font-family: var(--font-family);
+}
+.icon-tab-item:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.icon-tab-item.active {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(30,148,164,0.35);
+  border-color: rgba(255,255,255,0.2);
+}
+.icon-tab-item .tab-icon {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 
 

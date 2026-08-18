@@ -21,81 +21,82 @@
         </span>
       </div>
     </div>
-    <div class="app-action-bar">
+    <div class="action-toolbar-clean">
 
       <!-- Toggle Finances Button -->
-      <button class="btn btn-outline" 
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; border-color: var(--primary); color: var(--primary); white-space: nowrap; height: 38px;" 
+      <button class="icon-action-btn btn-icon-teal" 
               (click)="showSummaryDashboard = !showSummaryDashboard"
               [title]="showSummaryDashboard ? 'Hide Financial Dashboard' : 'Show Financial Dashboard'">
-        📊 {{ showSummaryDashboard ? t('HideFinances') : t('ShowFinances') }}
+        <span class="btn-icon-badge">📊</span>
+        <span>Finances</span>
       </button>
 
       <!-- Group Filter -->
       <select *ngIf="yatriGroups.length > 0" [(ngModel)]="groupFilterId" 
-              style="padding: 0 12px; font-size: 13px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); height: 38px; font-weight: 500;">
-        <option [ngValue]="null">👥 All Members</option>
+              style="padding: 0 10px; font-size: 12.5px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-secondary); height: 38px; font-weight: 700; color: var(--text-primary);">
+        <option [ngValue]="null">👥 Groups</option>
         <option *ngFor="let g of yatriGroups" [value]="g.id">🏷️ {{ g.groupName }}</option>
       </select>
 
       <!-- Create Group Button -->
-      <button *ngIf="selectedYatriIds.length > 0" class="btn btn-primary" 
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; white-space: nowrap; height: 38px;" 
-              (click)="openGroupModal()">
-        ➕ Group ({{ selectedYatriIds.length }})
+      <button *ngIf="selectedYatriIds.length > 0" class="icon-action-btn btn-icon-indigo" 
+              (click)="openGroupModal()" title="Create Group from Selected Yatris">
+        <span class="btn-icon-badge">➕</span>
+        <span>Group ({{ selectedYatriIds.length }})</span>
       </button>
 
       <!-- Import Excel Button -->
-      <button class="btn btn-outline" 
+      <button class="icon-action-btn btn-icon-emerald" 
               [disabled]="isEntryLocked"
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; border-color: var(--secondary); color: var(--secondary); white-space: nowrap; height: 38px;" 
               (click)="fileInput.click()"
               title="Import Yatris from Excel file">
-        📥 {{ t('ImportExcel') }}
-      </button>
-
-      <!-- Live Yatri Radar Tracker Button -->
-      <button class="btn btn-primary" 
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 700; background: #6366f1; border: none; color: #fff; white-space: nowrap; height: 38px;" 
-              (click)="openTrackerModal()"
-              title="Track Yatri location by mobile number or name">
-        📍 Track Yatri
+        <span class="btn-icon-badge">📥</span>
+        <span>Import</span>
       </button>
       <input type="file" #fileInput (change)="onExcelFileSelected($event)" accept=".xlsx,.xls,.csv" style="display: none;" />
 
+      <!-- Live Yatri Radar Tracker Button -->
+      <button class="icon-action-btn btn-icon-indigo" 
+              (click)="openTrackerModal()"
+              title="Track Yatri location by mobile number or name">
+        <span class="btn-icon-badge">📍</span>
+        <span>Track</span>
+      </button>
+
       <!-- Print Yatra Pass & ID Cards Button -->
-      <button class="btn btn-outline" 
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; border-color: #f59e0b; color: #d97706; white-space: nowrap; height: 38px;" 
+      <button class="icon-action-btn btn-icon-amber" 
               (click)="openIdBadgeModal()"
               title="Generate & Print Official E-Pass & ID Cards">
-        🎫 {{ t('YatraPass') }}
+        <span class="btn-icon-badge">🎫</span>
+        <span>Passes</span>
       </button>
 
       <!-- Direct Mobile Attendance & Scanner Button -->
-      <button class="btn btn-outline" 
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; border-color: #3b82f6; color: #2563eb; white-space: nowrap; height: 38px;" 
+      <button class="icon-action-btn btn-icon-blue" 
               (click)="openStandaloneScannerModal()"
               title="Open Mobile Attendance & QR Scanner">
-        📷 {{ t('ScanAttendance') }}
+        <span class="btn-icon-badge">📷</span>
+        <span>Scanner</span>
       </button>
 
       <!-- Print Button -->
-      <button class="btn btn-outline" 
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; white-space: nowrap; height: 38px;" 
-              (click)="showPrintModal = true">
-        {{ t('yatriPrint') }}
+      <button class="icon-action-btn" 
+              (click)="showPrintModal = true"
+              title="Print Yatri List & Summary Reports">
+        <span class="btn-icon-badge">🖨️</span>
+        <span>Print</span>
       </button>
 
-      <!-- Register Button -->
+      <!-- Register Button (Primary CTA) -->
       <button class="btn btn-primary" (click)="openCreateModal()" 
               [disabled]="isEntryLocked"
               [style.opacity]="isEntryLocked ? '0.5' : '1'"
               [style.cursor]="isEntryLocked ? 'not-allowed' : 'pointer'"
-              style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 14px; font-weight: 600; white-space: nowrap; height: 38px;">
-        <svg style="width: 15px; height: 15px; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; padding: 0 16px; font-weight: 800; white-space: nowrap; height: 38px; border-radius: 10px; box-shadow: 0 4px 14px rgba(30,148,164,0.35);">
+        <svg style="width: 16px; height: 16px; flex-shrink: 0;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
-        {{ t('yatriRegister') }}
+        <span>{{ t('yatriRegister') }}</span>
       </button>
     </div>
   </div>

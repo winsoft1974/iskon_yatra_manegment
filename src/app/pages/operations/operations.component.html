@@ -25,50 +25,43 @@
   </div>
 
   <div *ngIf="!loading" class="animated-fade-in">
-    <!-- Mobile App Segmented Control Tab Bar -->
-    <div class="app-tab-bar">
-      <button (click)="setTab('announcements')" [class.active]="activeTab === 'announcements'" class="app-tab-btn">
-        <span>📢</span>
-        <span class="tab-label-long">{{ t('Announcements') }}</span>
-        <span class="tab-label-short">ঘोषणा</span>
+    <!-- Clean Icon Logo Segmented Tab Bar -->
+    <div class="icon-tab-bar">
+      <button (click)="setTab('announcements')" [class.active]="activeTab === 'announcements'" class="icon-tab-item" data-tooltip="Announcements & Alerts">
+        <span class="tab-icon">📢</span>
+        <span>{{ t('Announcements') }}</span>
       </button>
-      <button (click)="setTab('volunteers')" [class.active]="activeTab === 'volunteers'" class="app-tab-btn">
-        <span>🙋</span>
-        <span class="tab-label-long">{{ t('Volunteers') }}</span>
-        <span class="tab-label-short">सेवक</span>
+      <button (click)="setTab('volunteers')" [class.active]="activeTab === 'volunteers'" class="icon-tab-item" data-tooltip="Volunteers & Coordinators">
+        <span class="tab-icon">🙋</span>
+        <span>{{ t('Volunteers') }}</span>
       </button>
-      <button (click)="setTab('incomes')" [class.active]="activeTab === 'incomes'" class="app-tab-btn">
-        <span>💰</span>
-        <span class="tab-label-long">{{ t('FinanceLedger') }}</span>
-        <span class="tab-label-short">वित्त</span>
+      <button (click)="setTab('incomes')" [class.active]="activeTab === 'incomes'" class="icon-tab-item" data-tooltip="Income & Expense Finance Ledger">
+        <span class="tab-icon">💰</span>
+        <span>{{ t('FinanceLedger') }}</span>
       </button>
-      <button (click)="setTab('scanner')" [class.active]="activeTab === 'scanner'" class="app-tab-btn">
-        <span>📷</span>
-        <span class="tab-label-long">{{ t('CheckinScanner') }}</span>
-        <span class="tab-label-short">Scan</span>
+      <button (click)="setTab('scanner')" [class.active]="activeTab === 'scanner'" class="icon-tab-item" data-tooltip="QR Attendance & Entry Scanner">
+        <span class="tab-icon">📷</span>
+        <span>Scanner</span>
       </button>
-      <button *ngIf="auth.hasPermission('Food', 'view')" (click)="setTab('prasadam')" [class.active]="activeTab === 'prasadam'" class="app-tab-btn">
-        <span>🍽️</span>
-        <span class="tab-label-long">{{ t('PrasadamTracker') }}</span>
-        <span class="tab-label-short">অন্ন</span>
+      <button *ngIf="auth.hasPermission('Food', 'view')" (click)="setTab('prasadam')" [class.active]="activeTab === 'prasadam'" class="icon-tab-item" data-tooltip="Prasadam Food Meal Tracker">
+        <span class="tab-icon">🍽️</span>
+        <span>Prasadam</span>
       </button>
-      <button *ngIf="auth.hasPermission('Medical', 'view')" (click)="setTab('medical')" [class.active]="activeTab === 'medical'" class="app-tab-btn">
-        <span>🩺</span>
-        <span class="tab-label-long">{{ t('MedicalIncidents') }}</span>
-        <span class="tab-label-short">वैद्यकीय</span>
+      <button *ngIf="auth.hasPermission('Medical', 'view')" (click)="setTab('medical')" [class.active]="activeTab === 'medical'" class="icon-tab-item" data-tooltip="Medical Incidents & Emergency Care">
+        <span class="tab-icon">🩺</span>
+        <span>Medical</span>
       </button>
-      <button *ngIf="auth.hasPermission('General', 'view')" (click)="setTab('lost')" [class.active]="activeTab === 'lost'" class="app-tab-btn">
-        <span>🔍</span>
-        <span class="tab-label-long">{{ t('LostAndFound') }}</span>
-        <span class="tab-label-short">Lost</span>
+      <button *ngIf="auth.hasPermission('General', 'view')" (click)="setTab('lost')" [class.active]="activeTab === 'lost'" class="icon-tab-item" data-tooltip="Lost & Found Belongings">
+        <span class="tab-icon">🔍</span>
+        <span>Lost & Found</span>
       </button>
-      <button *ngIf="isKasAuthority" (click)="setTab('permissions'); loadPermissionMatrix()" [class.active]="activeTab === 'permissions'" class="app-tab-btn">
-        <span>⚙️</span>
-        <span class="tab-label-long">Role Matrix</span>
-        <span class="tab-label-short">Roles</span>
+      <button *ngIf="isKasAuthority" (click)="setTab('permissions'); loadPermissionMatrix()" [class.active]="activeTab === 'permissions'" class="icon-tab-item" data-tooltip="Role Permission Matrix Settings">
+        <span class="tab-icon">🛡️</span>
+        <span>Role Matrix</span>
       </button>
-      <button *ngIf="isKasAuthority" (click)="setTab('auditLogs')" [class.active]="activeTab === 'auditLogs'" class="app-tab-btn">
-        📜 Audit Logs
+      <button *ngIf="isKasAuthority" (click)="setTab('auditLogs')" [class.active]="activeTab === 'auditLogs'" class="icon-tab-item" data-tooltip="System Security Audit Logs">
+        <span class="tab-icon">📜</span>
+        <span>Audit Logs</span>
       </button>
     </div>
 
