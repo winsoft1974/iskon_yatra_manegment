@@ -19,27 +19,28 @@
     </div>
 
     <!-- ══ TABS SWITCHER ══ -->
-    <div class="app-action-bar">
-      <button class="btn btn-outline"
-        style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; border-color: #10B981; color: #10B981;"
-        (click)="exportAllocationsExcel()" title="Export Room Allocations to Excel">
-        📊 Export Allocations (.xlsx)
+    <div class="icon-tab-bar" style="margin-bottom: 0;">
+      <button class="icon-action-btn btn-icon-emerald"
+        (click)="exportAllocationsExcel()" data-tooltip="Export Room Allocations Excel">
+        <span class="btn-icon-badge">📊</span>
+        <span>Export</span>
       </button>
 
-      <button class="btn btn-outline"
+      <button class="icon-action-btn btn-icon-teal"
         [disabled]="isEntryLocked"
-        style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; border-color: var(--secondary); color: var(--secondary);"
-        (click)="hotelFileInput.click()" title="Import Hotel Rooms & Yatri Allocations from Excel">
-        📥 Import Allocations
+        (click)="hotelFileInput.click()" data-tooltip="Import Hotel Rooms & Allocations Excel">
+        <span class="btn-icon-badge">📥</span>
+        <span>Import</span>
       </button>
-      <input type="file" #hotelFileInput (change)="onExcelRoomFileSelected($event)" accept=".xlsx,.xls,.csv"
-        style="display: none;" />
+      <input type="file" #hotelFileInput (change)="onExcelRoomFileSelected($event)" accept=".xlsx,.xls,.csv" style="display: none;" />
 
-      <button class="app-tab-btn" [class.active]="activeTab === 'allocations'" (click)="activeTab = 'allocations'">
-        🏢 {{ t('hotelsTabAllocations') }}
+      <button class="icon-tab-item" [class.active]="activeTab === 'allocations'" (click)="activeTab = 'allocations'">
+        <span class="tab-icon">🏢</span>
+        <span>{{ t('hotelsTabAllocations') }}</span>
       </button>
-      <button class="app-tab-btn" [class.active]="activeTab === 'master'" (click)="activeTab = 'master'">
-        🏨 {{ t('hotelsTabMaster') }}
+      <button class="icon-tab-item" [class.active]="activeTab === 'master'" (click)="activeTab = 'master'">
+        <span class="tab-icon">🏨</span>
+        <span>{{ t('hotelsTabMaster') }}</span>
       </button>
     </div>
   </div>

@@ -32,12 +32,14 @@
   <div class="glass-panel" style="padding: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
     
     <!-- View Switcher Tabs -->
-    <div style="display: flex; gap: 6px;">
-      <button (click)="activeTab = 'vehicles'" [class.active]="activeTab === 'vehicles'" class="app-tab-btn">
-        🚘 Vehicles List ({{ vehicles.length }})
+    <div class="icon-tab-bar" style="margin-bottom: 0;">
+      <button (click)="activeTab = 'vehicles'" [class.active]="activeTab === 'vehicles'" class="icon-tab-item">
+        <span class="tab-icon">🚘</span>
+        <span>Vehicles Fleet ({{ vehicles.length }})</span>
       </button>
-      <button (click)="activeTab = 'seating'" [class.active]="activeTab === 'seating'" class="app-tab-btn">
-        💺 Seat Allocation
+      <button (click)="activeTab = 'seating'" [class.active]="activeTab === 'seating'" class="icon-tab-item">
+        <span class="tab-icon">💺</span>
+        <span>Seat Allocation Matrix</span>
       </button>
     </div>
 

@@ -35,54 +35,54 @@
     <!-- Stat Grid - Mobile 2x2 → Desktop 4-col -->
     <div class="stats-grid">
       <!-- Yatris -->
-      <div class="glass-panel" style="padding: 20px; display: flex; align-items: center; gap: 16px;">
-        <div style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center;">
-          <svg style="width: 24px; height: 24px; color: var(--primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <div class="glass-panel stat-card-premium" style="border-top: 3px solid #1e94a4; padding: 20px; display: flex; align-items: center; gap: 16px; border-radius: 16px; box-shadow: var(--shadow-card); transition: transform 0.2s ease;">
+        <div style="background: rgba(30, 148, 164, 0.15); border: 1px solid rgba(30, 148, 164, 0.3); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: center;">
+          <svg style="width: 26px; height: 26px; color: #1e94a4;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
           </svg>
         </div>
         <div>
-          <p style="color: var(--text-secondary); font-size: 13px; font-weight: 500;">{{ t('dashTotalYatris') }}</p>
-          <h3 style="font-size: 24px; font-weight: 700; margin-top: 2px;">{{ stats.totalYatris }}</h3>
+          <p style="color: var(--text-secondary); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">{{ t('dashTotalYatris') }}</p>
+          <h3 style="font-size: 26px; font-weight: 900; margin-top: 2px; color: var(--text-primary);">{{ stats.totalYatris }}</h3>
         </div>
       </div>
 
       <!-- Packages -->
-      <div class="glass-panel" style="padding: 20px; display: flex; align-items: center; gap: 16px;">
-        <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center;">
-          <svg style="width: 24px; height: 24px; color: var(--secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <div class="glass-panel stat-card-premium" style="border-top: 3px solid #10b981; padding: 20px; display: flex; align-items: center; gap: 16px; border-radius: 16px; box-shadow: var(--shadow-card); transition: transform 0.2s ease;">
+        <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: center;">
+          <svg style="width: 26px; height: 26px; color: #10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
           </svg>
         </div>
         <div>
-          <p style="color: var(--text-secondary); font-size: 13px; font-weight: 500;">{{ t('dashActivePackages') }}</p>
-          <h3 style="font-size: 24px; font-weight: 700; margin-top: 2px;">{{ stats.totalPackages }}</h3>
+          <p style="color: var(--text-secondary); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">{{ t('dashActivePackages') }}</p>
+          <h3 style="font-size: 26px; font-weight: 900; margin-top: 2px; color: var(--text-primary);">{{ stats.totalPackages }}</h3>
         </div>
       </div>
 
       <!-- Hotels -->
-      <div class="glass-panel" style="padding: 20px; display: flex; align-items: center; gap: 16px;">
-        <div style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center;">
-          <svg style="width: 24px; height: 24px; color: var(--accent-cyan);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <div class="glass-panel stat-card-premium" style="border-top: 3px solid #6366f1; padding: 20px; display: flex; align-items: center; gap: 16px; border-radius: 16px; box-shadow: var(--shadow-card); transition: transform 0.2s ease;">
+        <div style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: center;">
+          <svg style="width: 26px; height: 26px; color: #6366f1;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
           </svg>
         </div>
         <div>
-          <p style="color: var(--text-secondary); font-size: 13px; font-weight: 500;">{{ t('dashAshrams') }}</p>
-          <h3 style="font-size: 24px; font-weight: 700; margin-top: 2px;">{{ stats.totalHotels }}</h3>
+          <p style="color: var(--text-secondary); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">{{ t('dashAshrams') }}</p>
+          <h3 style="font-size: 26px; font-weight: 900; margin-top: 2px; color: var(--text-primary);">{{ stats.totalHotels }}</h3>
         </div>
       </div>
 
       <!-- Vehicles -->
-      <div class="glass-panel" style="padding: 20px; display: flex; align-items: center; gap: 16px;">
-        <div style="background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center;">
-          <svg style="width: 24px; height: 24px; color: var(--accent-orange);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <div class="glass-panel stat-card-premium" style="border-top: 3px solid #f59e0b; padding: 20px; display: flex; align-items: center; gap: 16px; border-radius: 16px; box-shadow: var(--shadow-card); transition: transform 0.2s ease;">
+        <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: center;">
+          <svg style="width: 26px; height: 26px; color: #f59e0b;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
           </svg>
         </div>
         <div>
-          <p style="color: var(--text-secondary); font-size: 13px; font-weight: 500;">{{ t('transit') }}</p>
-          <h3 style="font-size: 24px; font-weight: 700; margin-top: 2px;">{{ stats.totalVehicles }}</h3>
+          <p style="color: var(--text-secondary); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">{{ t('transit') }}</p>
+          <h3 style="font-size: 26px; font-weight: 900; margin-top: 2px; color: var(--text-primary);">{{ stats.totalVehicles }}</h3>
         </div>
       </div>
     </div>
